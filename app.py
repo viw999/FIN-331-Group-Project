@@ -390,6 +390,25 @@ elif page == "Results":
             )
     else:
         st.info("Research figures are not available yet.")
+st.subheader("Final Conclusion")
+
+    st.write("""
+    Our findings do not support the hypothesis that Goldman Sachs
+    rating changes are associated with larger standardized abnormal
+    price movements than Morgan Stanley or JP Morgan.
+
+    JP Morgan had the largest observed average movement, but
+    neither comparison with Goldman Sachs was statistically
+    significant. This conclusion remained consistent across
+    seven alternative robustness checks.
+    """)
+
+    st.warning("""
+    Only 10 of the 228 usable events met our clean-event criteria,
+    including just one downgrade. Incomplete earnings data and
+    limited statistical power prevent strong conclusions about
+    relative bank influence or causality.
+    """)
 
     report = OUTPUTS / "report.txt"
 
