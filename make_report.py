@@ -69,9 +69,17 @@ REPORT = []                  # every line we print is also kept here, so it can 
 # ---------------------------------------------------------------------------
 def say(text=""):
     """Print a line and remember it for the saved report."""
-    text = text.rstrip()                      # no stray spaces at the end of a table row
+    import re
+    text = str(text).rstrip()
+    text = re.sub(
+        r"(?<!\w)[+-]?nan%?(?!\w)",
+        "N/A",
+        text,
+        flags=re.IGNORECASE
+    )
     print(text)
     REPORT.append(text)
+
 
 
 def say_wrapped(text, first="", rest=""):
@@ -109,8 +117,9 @@ def show_p(p):
 
 
 def verdict(p, tests=1):
-    """Turn a p-value into a plain word: YES = unlikely to be luck, weak = borderline, no = could easily be luck.
-    When `tests` comparisons share one question, each gets 1/tests of the allowance (0.05 / 2 = 0.025 for two)."""
+    """Classify statistical significance."""
+    if pd.isna(p):
+        return "N/A"
     if p < SIGNIFICANCE / tests:
         return "YES"
     if p < WEAK / tests:
