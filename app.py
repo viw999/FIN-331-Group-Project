@@ -8,7 +8,19 @@ st.set_page_config(
     layout="wide"
 )
 
+from run_all import run_pipeline
+import os
+
 BASE = Path(__file__).resolve().parent
+
+if os.environ.get("FMP_API_KEY"):
+    if not (BASE / "outputs" / "table_1_bank_comparison.csv").exists():
+        with st.spinner("Generating research results..."):
+            try:
+                run_pipeline()
+            except Exception:
+                st.error("Pipeline failed. Check the private app logs.")
+                st.stop()
 OUTPUTS = BASE / "dashboard_results"
 
 if not OUTPUTS.exists():
