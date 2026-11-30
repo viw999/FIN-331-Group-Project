@@ -390,7 +390,7 @@ elif page == "Results":
             )
     else:
         st.info("Research figures are not available yet.")
-st.subheader("Final Conclusion")
+    st.subheader("Final Conclusion")
 
     st.write("""
     Our findings do not support the hypothesis that Goldman Sachs
