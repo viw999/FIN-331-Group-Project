@@ -102,3 +102,56 @@ of banks or a main window is changed.
   are not in this repo: each teammate builds their own `dataset.csv` with their own key. Do not commit or post the data.
   `outputs/` is not in the repo either: the tables, figures and report are built from the same data, and
   `report.txt` names a few single events. Run `python run_all.py` to make your own copy.
+## Research Findings and Conclusion
+
+### Summary of Results
+
+The following results represent the three-day event window using clean events, with upgrades and downgrades combined.
+
+| Investment Bank | Mean Absolute SCAR | Clean Events | Relative to Ordinary Days |
+|---|---:|---:|---:|
+| Goldman Sachs | 0.851 | 3 | 1.201x |
+| Morgan Stanley | 0.929 | 3 | 0.958x |
+| JPMorgan | 1.840 | 4 | 2.073x |
+
+### Statistical Significance
+
+| Comparison | P-Value | Statistically Significant |
+|---|---:|---|
+| Goldman Sachs vs. Morgan Stanley | 0.8959 | No |
+| Goldman Sachs vs. JPMorgan | 0.4505 | No |
+
+Neither comparison meets the adjusted significance threshold of 0.025.
+
+### Conclusion
+
+Our results do not support our original hypothesis that Goldman Sachs analyst recommendations generate larger market reactions than those of Morgan Stanley or JPMorgan.
+
+JPMorgan produced the largest average absolute standardized cumulative abnormal return, followed by Morgan Stanley and Goldman Sachs. JPMorgan's average reaction magnitude was approximately 2.07 times its ordinary trading-day benchmark.
+
+However, neither comparison involving Goldman Sachs was statistically significant. Therefore, we fail to reject the null hypotheses for both comparisons.
+
+### Limitations
+
+- The primary clean-event sample contains only 10 observations, limiting statistical power.
+- Recommendation dates do not consistently include exact announcement timestamps.
+- Using a selection of large contemporary companies introduces potential survivorship and selection bias.
+- Other market news may influence stock returns around recommendation events.
+- The observed relationships do not establish causation.
+- Financial Modeling Prep data is subject to licensing and redistribution restrictions.
+
+Although JPMorgan exhibited the largest observed reaction magnitude, further research with a larger sample is necessary to determine whether these differences are systematic.
+
+### Interactive Dashboard
+
+The Streamlit dashboard includes:
+
+- Research question and hypothesis
+- Research methodology
+- Bank comparison charts
+- Statistical significance tests
+- Regression analysis
+- Interactive research filters
+- Research limitations
+
+The dashboard generates results using the research pipeline and authorized FMP API access. Hosted access and sharing remain subject to applicable data licensing restrictions.
