@@ -1,7 +1,8 @@
-# FIN-331-Group-Project: Team Free Agents
+FIN 331 group project by Team Free Agents.
 
-FIN 331 group project. Question: do upgrades and downgrades from Goldman Sachs produce larger
-abnormal stock returns than those from Morgan Stanley or JPMorgan (Womack 1996)?
+**Research Question:** Do analyst upgrades and downgrades from Goldman Sachs generate larger absolute standardized cumulative abnormal returns (SCAR) than those from Morgan Stanley or JPMorgan, regardless of the direction of the stock price movement?
+
+This research is motivated by Womack (1996). The research question was refined following instructor feedback to align with the implemented methodology.
 
 ## The pipeline: one command
 
@@ -89,8 +90,7 @@ of banks or a main window is changed.
   the next trading day (the script counts these).
 * **FMP can list a change twice** on consecutive days. The dataset keeps what FMP lists; step 2 counts such a pair
   once and keeps the later date.
-* **Other brokers change ratings too.** About 15% of the banks' clean rating changes have another broker's upgrade
-  or downgrade within a day. Step 2 flags them and step 3 re-checks the main result without them.
+* **Other brokers change ratings too.** In our final sample, none of the 10 clean rating changes had another broker's upgrade or downgrade within one trading day. Step 2 flags these events, and Step 3 includes a robustness check excluding them.
 * **A few earnings dates are wrong.** FMP lists Wells Fargo's January 2017 and January 2018 announcements on 1 March,
   and Walmart's February 2010 and February 2011 announcements on 30 March. Step 2 notices a missing earnings date
   (none in the 100 trading days before a rating change) but cannot notice a wrong one.
@@ -155,3 +155,21 @@ The Streamlit dashboard includes:
 - Research limitations
 
 The dashboard generates results using the research pipeline and authorized FMP API access. Hosted access and sharing remain subject to applicable data licensing restrictions.
+### Dashboard Access and Reproducibility
+
+The interactive dashboard is deployed using Streamlit Community Cloud.
+
+Dashboard URL: https://fin-331-group-project-uh6womkhqewed8gadt4os3.streamlit.app
+
+Access is subject to applicable data licensing and sharing permissions.
+
+To launch the dashboard locally after configuring authorized FMP API access, run:
+
+```bash
+python run_all.py
+streamlit run app.py
+```
+
+The final analysis includes 228 usable rating changes across 24 stocks, of which 10 satisfy the clean-event criteria. Historical earnings coverage could not be verified for 216 events.
+
+The repository contains the research code and methodology required to regenerate the analysis. Raw data and generated output files are excluded because of data licensing restrictions. Full local reproduction requires authorized FMP API access or an authorized local data cache.
