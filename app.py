@@ -252,7 +252,7 @@ elif page == "Results":
                 "ordinary_mean_size": "Ordinary Days"
             })
 
-            st.bar_chart(chart)
+st.bar_chart(chart, stack=False)
 
             st.caption(
                 "Larger values indicate larger standardized "
